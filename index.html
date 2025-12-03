@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portail Géographique de la Wilaya de Touggourt - Suivi des projets et aménagement du territoire">
+    <title>Portail Géographique de la Wilaya de Touggourt</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="image-styles.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header/Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-blue-900 bg-opacity-90 backdrop-blur-sm text-white transition duration-300">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="text-xl font-bold">Portail Géographique de la Wilaya de Touggourt</div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none transition-transform duration-300" aria-label="Menu">
+                <span id="menu-icon">☰</span>
+            </button>
+
+            <!-- PC Menu -->
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6 text-lg font-medium">
+                    <!-- Accueil -->
+                    <li class="relative group">
+                        <a href="index.html" class="text-sm hover:text-yellow-300 transition py-2">Accueil</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#projets" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Derniers projets</a></li>
+                            <li><a href="#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Cartes & Images</a></li>
+                            <li><a href="#cartevue" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Voir sur la carte</a></li>
+                        </ul>
+                    </li>  
+
+                    <!-- Listes Carte -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Cartes</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="carte.html" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Carte Interactive</a></li>
+                            <li><a href="atlas.html" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Atlas Cartographique</a></li>
+                            <li><a href="#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Occupation du sol</a></li>
+                            <li><a href="#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Projets structurants</a></li>
+                            <li><a href="#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Infrastructures publiques</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Secteurs -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Secteurs</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Éducation</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Santé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Agriculture</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Environnement</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Transport</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Projets -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Projets</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Non Inscrit</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Inscrit</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Lancé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">En Cours</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">En Cours/Retard</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Retard</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Achevé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Achevé/Retard</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Gestion du système -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Gestion du système</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Connexion</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Paramètres utilisateur</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-900 px-6 py-4 transition-all duration-300">
+            <ul class="space-y-2">
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Accueil
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#projets" class="block py-1 text-white hover:text-yellow-300 transition">Derniers projets</a></li>
+                        <li><a href="#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Cartes & Images</a></li>
+                        <li><a href="#cartevue" class="block py-1 text-white hover:text-yellow-300 transition">Voir sur la carte</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Cartes
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="carte.html" class="block py-1 text-white hover:text-yellow-300 transition">Carte Interactive</a></li>
+                        <li><a href="atlas.html" class="block py-1 text-white hover:text-yellow-300 transition">Atlas Cartographique</a></li>
+                        <li><a href="#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Occupation du sol</a></li>
+                        <li><a href="#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Projets structurants</a></li>
+                        <li><a href="#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Infrastructures publiques</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Secteurs
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Éducation</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Santé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Agriculture</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Environnement</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Transport</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Projets
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Non Inscrit</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Inscrit</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Lancé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">En Cours</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">En Cours/Retard</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Retard</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Achevé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Achevé/Retard</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Gestion du système
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Connexion</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Paramètres utilisateur</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-24 md:pt-28 pb-16 px-6 md:px-16 bg-cover bg-center relative min-h-screen flex items-center" style="background-image: url('images/back1.png');">
+            <div class="container mx-auto max-w-4xl">
+                <div class="bg-white bg-opacity-90 border border-gray-300 rounded-xl p-6 md:p-8 mb-6 shadow-xl transition-all duration-300 hover:shadow-2xl">
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-4 text-center">Bienvenue sur le Portail Géographique de la wilaya de Touggourt</h1>
+                    <p class="text-lg md:text-xl text-gray-700 leading-relaxed text-center">
+                        Ce portail vous permet de suivre et de mettre en œuvre le plan d'aménagement 
+                        et de surveiller l'état actuel des secteurs 
+                        à travers des tableaux de bord interactifs 
+                        et des cartes analytiques précises.
+                    </p>
+                </div>
+                
+                <!-- Bouton voir la carte -->
+                <div class="flex justify-center mt-8">
+                    <a href="#cartevue" class="btn-primary">
+                        Voir sur la carte
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Project cards -->
+        <section class="py-16 px-6 md:px-8 bg-gray-100" id="projets">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-blue-900">Derniers projets</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projet 1 -->
+                    <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/Aménagement urbain.png" alt="Aménagement urbain" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-gray-800">Projet d'aménagement urbain</h3>
+                            <div class="flex items-center mb-2 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Commune: Touggourt</span>
+                            </div>
+                            <div class="flex items-center mb-4 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Début: 2024 | Fin Prévue: 2026</span>
+                            </div>
+                            <!-- Barre de progression -->
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progression</span>
+                                    <span class="font-semibold">70%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-green-500 h-3 rounded-full transition-all duration-500" style="width:70%;"></div>
+                                </div>
+                            </div>
+                            <!-- Bouton voir sur la carte -->
+                            <div class="flex justify-center">
+                                <a href="#cartevue" class="btn-secondary">
+                                    Voir sur la carte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 2 -->
+                    <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/Agriculture.png" alt="Agricole pilote" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-gray-800">Projet Agricole pilote</h3>
+                            <div class="flex items-center mb-2 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Commune: Nezla</span>
+                            </div>
+                            <div class="flex items-center mb-4 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Début: 2023 | Fin Prévue: 2027</span>
+                            </div>
+                            <!-- Barre de progression -->
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progression</span>
+                                    <span class="font-semibold">45%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-red-500 h-3 rounded-full transition-all duration-500" style="width:45%;"></div>
+                                </div>
+                            </div>
+                            <!-- Bouton voir sur la carte -->
+                            <div class="flex justify-center">
+                                <a href="#cartevue" class="btn-secondary">
+                                    Voir sur la carte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 3 -->
+                    <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/Réseau routier.png" alt="Extension du Réseau routier" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-gray-800">Extension du Réseau routier</h3>
+                            <div class="flex items-center mb-2 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Commune: Bildet Amor</span>
+                            </div>
+                            <div class="flex items-center mb-4 text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Début: 2024 | Fin Prévue: 2026</span>
+                            </div>
+                            <!-- Barre de progression -->
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progression</span>
+                                    <span class="font-semibold">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-green-500 h-3 rounded-full transition-all duration-500" style="width:85%;"></div>
+                                </div>
+                            </div>
+                            <!-- Bouton voir sur la carte -->
+                            <div class="flex justify-center">
+                                <a href="#cartevue" class="btn-secondary">
+                                    Voir sur la carte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Cartes et Images -->
+        <section class="py-16 px-6 md:px-8 bg-white" id="cartes-images">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-blue-900">Cartes et Images Géospatiales</h2>
+                
+                <!-- Navigation Tabs for Image Categories -->
+                <div class="mb-8">
+                    <div class="flex flex-wrap justify-center space-x-2 mb-6">
+                        <button id="tab-occupation" class="tab-btn active bg-green-600 text-white px-6 py-2 rounded-t-lg transition-colors duration-300" data-tab="occupation">
+                            Occupation du Sol
+                        </button>
+                        <button id="tab-infrastructure" class="tab-btn bg-blue-600 text-white px-6 py-2 rounded-t-lg transition-colors duration-300" data-tab="infrastructure">
+                            Infrastructure Publique
+                        </button>
+                        <button id="tab-cartes" class="tab-btn bg-purple-600 text-white px-6 py-2 rounded-t-lg transition-colors duration-300" data-tab="cartes">
+                            Cartes Diverses
+                        </button>
+                    </div>
+                    
+                    <!-- Upload Section -->
+                    <div class="bg-gray-50 p-6 rounded-lg mb-8">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4">Ajouter des Images</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Sélectionner des images (JPG, PNG, BMP)
+                                </label>
+                                <input type="file" id="imageUpload" accept=".jpg,.jpeg,.png,.bmp" multiple class="w-full border border-gray-300 p-2 rounded-md">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Catégorie
+                                </label>
+                                <select id="imageCategory" class="w-full border border-gray-300 p-2 rounded-md">
+                                    <option value="occupation">Occupation du Sol</option>
+                                    <option value="infrastructure">Infrastructure Publique</option>
+                                    <option value="cartes">Cartes Diverses</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button id="uploadImagesBtn" class="btn-primary">
+                                <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                                </svg>
+                                Télécharger les Images
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div id="tab-content">
+                        <!-- Occupation du Sol Content (Default) -->
+                        <div id="occupation-content" class="tab-pane active">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="occupation-images">
+                                <!-- Images will be loaded here -->
+                                <div class="col-span-full text-center py-12">
+                                    <div class="text-gray-400 mb-4">
+                                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-600 mb-2">Aucune image disponible</h3>
+                                    <p class="text-gray-500">Téléchargez des images pour les voir ici</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Infrastructure Content -->
+                        <div id="infrastructure-content" class="tab-pane hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="infrastructure-images">
+                                <!-- Images will be loaded here -->
+                                <div class="col-span-full text-center py-12">
+                                    <div class="text-gray-400 mb-4">
+                                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-600 mb-2">Aucune image disponible</h3>
+                                    <p class="text-gray-500">Téléchargez des images pour les voir ici</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cartes Content -->
+                        <div id="cartes-content" class="tab-pane hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="cartes-images-content">
+                                <!-- Images will be loaded here -->
+                                <div class="col-span-full text-center py-12">
+                                    <div class="text-gray-400 mb-4">
+                                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-600 mb-2">Aucune image disponible</h3>
+                                    <p class="text-gray-500">Téléchargez des images pour les voir ici</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Carte -->
+        <section id="cartevue" class="py-16 px-6 md:px-8 bg-gray-50">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">Carte Interactive de la Wilaya</h2>
+                <div class="bg-white rounded-xl shadow-lg p-4">
+                    <div id="map" class="w-full h-[500px] rounded-lg"></div>
+                </div>
+                <div class="mt-6 text-center">
+                    <a href="carte.html" class="btn-primary">
+                        Accéder à la Carte Interactive Complète
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quick Links Section -->
+        <section class="py-16 px-6 md:px-8 bg-white">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-blue-900">Accès Rapide</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <a href="carte.html" class="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <div class="text-5xl mb-4">🗺️</div>
+                        <h3 class="text-xl font-semibold mb-2">Carte Interactive</h3>
+                        <p>Explorez les données géographiques interactives</p>
+                    </a>
+                    
+                    <a href="atlas.html" class="bg-gradient-to-r from-green-500 to-green-700 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <div class="text-5xl mb-4">📚</div>
+                        <h3 class="text-xl font-semibold mb-2">Atlas Cartographique</h3>
+                        <p>Consultez l'atlas complet de la wilaya</p>
+                    </a>
+                    
+                    <a href="#cartes-images" class="bg-gradient-to-r from-purple-500 to-purple-700 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <div class="text-5xl mb-4">🖼️</div>
+                        <h3 class="text-xl font-semibold mb-2">Galerie d'Images</h3>
+                        <p>Parcourez les cartes et images géospatiales</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-semibold">© 2025 | Portail Géographique de la Wilaya de Touggourt - Tous droits réservés</p>
+            <p class="mt-2 text-blue-200">Ministère de l'Intérieur, des Collectivités Locales et de l'Aménagement du Territoire</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="index.html" class="text-blue-200 hover:text-white">Accueil</a>
+                <a href="carte.html" class="text-blue-200 hover:text-white">Carte Interactive</a>
+                <a href="atlas.html" class="text-blue-200 hover:text-white">Atlas Cartographique</a>
+                <a href="#cartes-images" class="text-blue-200 hover:text-white">Galerie d'Images</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="image-manager.js"></script>
+</body> 
+</html>

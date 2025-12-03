@@ -1,0 +1,177 @@
+/* Styles spécifiques pour la gestion des images */
+
+/* Styles pour les onglets */
+.tab-btn {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    transform: translateY(1px);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: currentColor;
+    border-radius: 3px;
+}
+
+/* Styles pour les cartes d'images */
+.image-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+}
+
+.image-preview {
+    transition: transform 0.3s ease;
+}
+
+.image-preview:hover {
+    transform: scale(1.05);
+}
+
+/* Styles pour la zone de dépôt de fichiers */
+.upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.upload-area.drag-over {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+/* Styles pour la modal d'image */
+.image-modal img {
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+/* Styles pour les notifications */
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    max-width: 300px;
+}
+
+.notification.success {
+    background-color: #10b981;
+    color: white;
+}
+
+.notification.error {
+    background-color: #ef4444;
+    color: white;
+}
+
+.notification.warning {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.notification.info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+    .tab-btn {
+        flex: 1;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .image-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Styles pour l'effet de chargement */
+.loading-spinner {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Styles pour les boutons d'action sur les images */
+.image-actions {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.image-card:hover .image-actions {
+    opacity: 1;
+}
+
+/* Styles pour la grille d'images */
+.image-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Styles pour l'éditeur d'image */
+.image-editor textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Styles pour les prévisualisations miniatures */
+.thumbnail-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.375rem;
+}
+
+.thumbnail-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+}
+
+.thumbnail-container:hover .thumbnail-overlay {
+    opacity: 1;
+}

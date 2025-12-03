@@ -1,0 +1,154 @@
+/* Styles spécifiques pour l'Atlas Cartographique */
+
+/* Styles pour les éléments de couche */
+.layer-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.layer-item:hover {
+    transform: translateX(2px);
+}
+
+/* Styles pour les boutons de contrôle */
+.control-btn {
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Styles pour les cartes du catalogue */
+.map-card {
+    transition: all 0.3s ease;
+}
+
+.map-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Styles pour la boîte de dialogue des coordonnées */
+.coord-dialog input:focus {
+    border-color: #3b82f6;
+    ring-color: #3b82f6;
+}
+
+/* Styles pour l'affichage des coordonnées */
+.coordinate-display {
+    font-family: 'Courier New', monospace;
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+/* Animation pour le chargement */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Styles pour le mode plein écran */
+:fullscreen #map {
+    height: 100vh !important;
+}
+
+:-webkit-full-screen #map {
+    height: 100vh !important;
+}
+
+:-moz-full-screen #map {
+    height: 100vh !important;
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+    .map-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .map-controls button {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Styles pour la légende de la carte */
+.legend-container {
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.legend-container strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #1e40af;
+    font-size: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    border-radius: 3px;
+    border: 1px solid #666;
+}
+
+.legend-line {
+    width: 24px;
+    height: 3px;
+    margin-right: 8px;
+}
+
+.legend-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid #666;
+}
+
+/* Styles pour les popups */
+.leaflet-popup-content {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaflet-popup-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaflet-popup-content th, 
+.leaflet-popup-content td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.leaflet-popup-content th {
+    background-color: #f8fafc;
+    font-weight: 600;
+    color: #1e40af;
+}

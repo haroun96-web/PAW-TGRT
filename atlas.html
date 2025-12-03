@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Atlas Cartographique de la Wilaya de Touggourt - Visualisation des cartes géographiques locales">
+    <title>Atlas Cartographique - Wilaya de Touggourt</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="atlas-styles.css">
+    <!-- Leaflet Fullscreen -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-fullscreen/dist/leaflet.fullscreen.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header/Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-blue-900 bg-opacity-90 backdrop-blur-sm text-white transition duration-300">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="text-xl font-bold">Portail Géographique de la Wilaya de Touggourt</div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none transition-transform duration-300" aria-label="Menu">
+                <span id="menu-icon">☰</span>
+            </button>
+
+            <!-- PC Menu -->
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6 text-lg font-medium">
+                    <!-- Accueil -->
+                    <li class="relative group">
+                        <a href="index.html" class="text-sm hover:text-yellow-300 transition py-2">Accueil</a>
+                    </li>  
+
+                    <!-- Cartes -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Cartes</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="carte.html" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Carte Interactive</a></li>
+                            <li><a href="atlas.html" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Atlas Cartographique</a></li>
+                            <li><a href="index.html#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Occupation du sol</a></li>
+                            <li><a href="index.html#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Projets structurants</a></li>
+                            <li><a href="index.html#cartes-images" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Infrastructures publiques</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Secteurs -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Secteurs</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Éducation</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Santé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Agriculture</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Environnement</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Transport</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Projets -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Projets</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Non Inscrit</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Inscrit</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Lancé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">En Cours</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">En Cours/Retard</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Retard</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Achevé</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Achevé/Retard</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Gestion du système -->
+                    <li class="relative group">
+                        <a href="#" class="text-sm hover:text-yellow-300 transition py-2">Gestion du système</a>
+                        <ul class="absolute hidden group-hover:block bg-white text-gray-800 rounded-md mt-2 shadow-lg w-48 z-10">
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Connexion</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm hover:bg-blue-100 transition">Paramètres utilisateur</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-900 px-6 py-4 transition-all duration-300">
+            <ul class="space-y-2">
+                <li>
+                    <a href="index.html" class="block py-2 text-white hover:text-yellow-300 transition">Accueil</a>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Cartes
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="carte.html" class="block py-1 text-white hover:text-yellow-300 transition">Carte Interactive</a></li>
+                        <li><a href="atlas.html" class="block py-1 text-white hover:text-yellow-300 transition">Atlas Cartographique</a></li>
+                        <li><a href="index.html#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Occupation du sol</a></li>
+                        <li><a href="index.html#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Projets structurants</a></li>
+                        <li><a href="index.html#cartes-images" class="block py-1 text-white hover:text-yellow-300 transition">Infrastructures publiques</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Secteurs
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Éducation</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Santé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Agriculture</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Environnement</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Transport</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Projets
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Non Inscrit</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Inscrit</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Lancé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">En Cours</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">En Cours/Retard</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Retard</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Achevé</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Achevé/Retard</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <button class="w-full text-left py-2 text-white hover:text-yellow-300 toggle-btn flex justify-between items-center">
+                        Gestion du système
+                        <span class="toggle-icon">+</span>
+                    </button>
+                    <ul class="hidden pl-4 space-y-1 mt-1">
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Connexion</a></li>
+                        <li><a href="#" class="block py-1 text-white hover:text-yellow-300 transition">Paramètres utilisateur</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20 px-4 md:px-8">
+        <!-- Page Header -->
+        <section class="mb-8">
+            <div class="container mx-auto">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4 text-center">Atlas Cartographique de la Wilaya de Touggourt</h1>
+                <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto">
+                    Explorez et visualisez les cartes géographiques locales. Importez vos cartes depuis votre ordinateur pour une consultation interactive.
+                </p>
+            </div>
+        </section>
+
+        <!-- Main Layout -->
+        <section class="mb-12">
+            <div class="container mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Sidebar: Map Controls and List -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                            <h2 class="text-xl font-semibold text-blue-800 mb-4">Gestion des Cartes</h2>
+                            
+                            <!-- Upload Section -->
+                            <div class="mb-6">
+                                <h3 class="font-medium text-gray-700 mb-3">Importer des cartes</h3>
+                                <div class="space-y-3">
+                                    <!-- Upload GeoTIFF -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                                            Carte GeoTIFF (.tif, .tiff)
+                                        </label>
+                                        <input type="file" id="geotiffInput" accept=".tif,.tiff" 
+                                               class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    
+                                    <!-- Upload GeoJSON -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                                            Données vectorielles (.geojson, .json)
+                                        </label>
+                                        <input type="file" id="geojsonInput" accept=".geojson,.json" 
+                                               class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    
+                                    <!-- Upload Shapefile -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                                            Shapefile (.zip)
+                                        </label>
+                                        <input type="file" id="shapefileInput" accept=".zip" 
+                                               class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    
+                                    <!-- Upload Image with Coordinates -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                                            Image avec coordonnées (.jpg, .png)
+                                        </label>
+                                        <input type="file" id="imageInput" accept=".jpg,.jpeg,.png" 
+                                               class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    
+                                    <!-- Upload Button -->
+                                    <button id="uploadBtn" 
+                                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300 flex items-center justify-center">
+                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                                        </svg>
+                                        Charger les cartes
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Map Layers List -->
+                            <div>
+                                <h3 class="font-medium text-gray-700 mb-3">Cartes chargées</h3>
+                                <div id="layersList" class="space-y-2 max-h-60 overflow-y-auto">
+                                    <p class="text-sm text-gray-500 text-center py-4">Aucune carte chargée</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Map Tools -->
+                            <div class="mt-6 pt-6 border-t border-gray-200">
+                                <h3 class="font-medium text-gray-700 mb-3">Outils de carte</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="clearAllBtn" 
+                                            class="bg-red-500 hover:bg-red-600 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors duration-300">
+                                        Tout effacer
+                                    </button>
+                                    <button id="exportAtlasBtn" 
+                                            class="bg-green-500 hover:bg-green-600 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors duration-300">
+                                        Exporter
+                                    </button>
+                                    <button id="saveAtlasBtn" 
+                                            class="bg-purple-500 hover:bg-purple-600 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors duration-300">
+                                        Sauvegarder
+                                    </button>
+                                    <button id="printAtlasBtn" 
+                                            class="bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors duration-300">
+                                        Imprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Coordinate Display -->
+                        <div class="bg-white rounded-xl shadow-lg p-4">
+                            <h3 class="font-medium text-gray-700 mb-2">Coordonnées</h3>
+                            <div id="coordinateDisplay" class="text-sm text-gray-600">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>Latitude: <span id="latDisplay" class="font-mono">33.1053</span></div>
+                                    <div>Longitude: <span id="lngDisplay" class="font-mono">6.0650</span></div>
+                                    <div>Zoom: <span id="zoomDisplay" class="font-mono">10</span></div>
+                                    <div>Échelle: <span id="scaleDisplay" class="font-mono">1:100,000</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Map Area -->
+                    <div class="lg:col-span-3">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div id="map" class="w-full h-[600px] md:h-[700px]"></div>
+                        </div>
+                        
+                        <!-- Map Controls Overlay -->
+                        <div class="mt-4 flex flex-wrap gap-3">
+                            <button id="toggleSatelliteBtn" 
+                                    class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                                Vue Satellite
+                            </button>
+                            <button id="toggleTopoBtn" 
+                                    class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                                Vue Topographique
+                            </button>
+                            <button id="toggleTerrainBtn" 
+                                    class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                                Vue Relief
+                            </button>
+                            <button id="fullscreenBtn" 
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                                Plein écran
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Map Catalog Section -->
+        <section class="mb-12">
+            <div class="container mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-semibold text-blue-800 mb-4">Catalogue des Cartes Disponibles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Predefined Map 1 -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="h-40 bg-blue-100 flex items-center justify-center">
+                                <span class="text-blue-600 font-semibold">Carte Administrative</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-800 mb-2">Limites communales</h3>
+                                <p class="text-sm text-gray-600 mb-3">Délimitations administratives des communes</p>
+                                <button onclick="loadPredefinedMap('communes')" 
+                                        class="w-full bg-blue-100 hover:bg-blue-200 text-blue-700 font-medium py-2 px-4 rounded transition-colors duration-300">
+                                    Charger cette carte
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Predefined Map 2 -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="h-40 bg-green-100 flex items-center justify-center">
+                                <span class="text-green-600 font-semibold">Carte Routière</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-800 mb-2">Réseau routier</h3>
+                                <p class="text-sm text-gray-600 mb-3">Routes principales et secondaires</p>
+                                <button onclick="loadPredefinedMap('routes')" 
+                                        class="w-full bg-green-100 hover:bg-green-200 text-green-700 font-medium py-2 px-4 rounded transition-colors duration-300">
+                                    Charger cette carte
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Predefined Map 3 -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="h-40 bg-yellow-100 flex items-center justify-center">
+                                <span class="text-yellow-600 font-semibold">Carte Hydrologique</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-800 mb-2">Cours d'eau</h3>
+                                <p class="text-sm text-gray-600 mb-3">Rivières et oueds de la région</p>
+                                <button onclick="loadPredefinedMap('hydrologie')" 
+                                        class="w-full bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-medium py-2 px-4 rounded transition-colors duration-300">
+                                    Charger cette carte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-semibold">© 2025 | Portail Géographique de la Wilaya de Touggourt - Tous droits réservés</p>
+            <p class="mt-2 text-blue-200">Ministère de l'Intérieur, des Collectivités Locales et de l'Aménagement du Territoire</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/shpjs@latest/dist/shp.min.js"></script>
+    <!-- Leaflet Fullscreen -->
+    <script src="https://unpkg.com/leaflet-fullscreen/dist/Leaflet.fullscreen.min.js"></script>
+    
+    <script src="atlas.js"></script>
+</body>
+</html>
